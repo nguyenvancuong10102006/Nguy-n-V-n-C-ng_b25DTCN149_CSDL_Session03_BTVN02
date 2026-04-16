@@ -1,0 +1,18 @@
+SET SQL_SAFE_UPDATES = 0;
+CREATE DATABASE IF NOT EXISTS ecommerce_db;
+USE ecommerce_db;
+DROP TABLE IF EXISTS SHIPPERS;
+CREATE TABLE SHIPPERS (
+    ShipperID INT PRIMARY KEY AUTO_INCREMENT,
+    ShipperName VARCHAR(255) NOT NULL,
+    Phone VARCHAR(20)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO SHIPPERS (ShipperName, Phone)
+VALUES ('Giao Hàng Nhanh', '0901234567');
+
+-- cột bị null do thiếu số điện thoại
+INSERT INTO SHIPPERS (ShipperName, Phone)
+VALUES ('Viettel Post', '19008095');
+
+SELECT * FROM SHIPPERS;
